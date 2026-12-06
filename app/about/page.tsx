@@ -9,7 +9,7 @@ import styles from './about.module.css'
 
 export const revalidate = 3600
 
-const FOUNDED = 2015
+const FOUNDED = 2018
 
 const SOCIALS = [
   'https://www.instagram.com/dnbdoctor/',
@@ -330,7 +330,7 @@ export default async function AboutPage() {
 }
 
 const DESCRIPTION =
-  'DnB Doctor is an independent neurofunk & drum and bass label since 2015 — releases, mixes and a crew connecting artists with fans.'
+  'DnB Doctor is an independent neurofunk & drum and bass label since 2018 — releases, mixes and a crew connecting artists with fans.'
 
 export const metadata: Metadata = {
   title: { absolute: 'About DnB Doctor | Neurofunk Label' },

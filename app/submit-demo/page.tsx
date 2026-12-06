@@ -7,7 +7,7 @@ import styles from './submit-demo.module.css'
 
 export const revalidate = 3600
 
-const FOUNDED = 2015
+const FOUNDED = 2018
 
 const GUIDELINES = [
   {
