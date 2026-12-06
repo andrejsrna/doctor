@@ -1,0 +1,73 @@
+# DnB Doctor – media outreach (nezávislé zdroje pre brand / neskôr Wikipédiu)
+
+Cieľ: 3–4 nezávislé články o labeli (nie len premiéra jedného tracku s copy-paste textom).
+Stav: **pripravené, nič neodoslané.** Posielať 1:1 z dnbdoctor1@gmail.com, max 2–3 týždenne, follow-up raz po ~10 dňoch.
+Fakty v pitchi overené na live webe 2026-12-07 (/music FAQ, /neurofunk-dnb-mixes); pred odoslaním čísla obnoviť.
+
+## Kontakty
+
+| # | Médium | Kontakt | Na čo | Priorita |
+|---|---|---|---|---|
+| 1 | Data Transmission (UK) | shelley@datatransmission.co (Shelley Dodds, D&B editor) | DnB premiéry + features/rozhovory o artistoch; nie news o singloch | A |
+| 2 | Kmag / Knowledge (UK) | formulár na kmag.co.uk alebo e-mail v IG bio @knowledgemag | label feature, NEUROBANGERZ guest mix | A |
+| 3 | Neurofunk Radio | neurofunkradio.com/news (Desk publikuje signings/releases/label moves); /submit pre mixy | label news, NB mix do vysielania | A |
+| 4 | Drum&Bass Slovensko | ahoj@drumnbass.sk | SK komunita: článok o labeli zo SK | A |
+| 5 | Rádio_FM (STVR) | studio@radiofm.sk / radiofm@radiofm.sk | rozhovor/relácia o slovenskom neurofunk labeli | B |
+| 6 | DRUM & BASS Slovakia | event@drumbass.sk | SK scéna, eventy, spolupráca | B |
+| 7 | shindigsDNB Journal | info@ z shindigsdnb.com/pages/submit-to-the-journal | kultúrny článok / esej | B |
+| 8 | Drum and Bass UK | drumandbassuk.com/contact + **claim** profilu /label/dnb-doctor | vlastný profil + odkaz na web | C (rýchla vec) |
+| 9 | Manifest DnB | team@manifestdnb.com | skôr networking | C |
+
+Bez kontaktu nájdeného verejne: Drum&BassArena, UKF (len demo formulár/Discord), Bassrush (všeobecný formulár). Riešiť cez osobné kontakty artistov.
+
+## Pitch A – label feature (EN, UK média)
+
+**Subject:** Slovak neurofunk label DnB Doctor – feature / interview idea
+
+Hi {name},
+
+I run DnB Doctor, an independent neurofunk label from Slovakia (since 2018). This year we put out 56 releases, mostly neurofunk singles and EPs.
+
+Alongside the catalogue we run NEUROBANGERZ, a mix series where every volume is mixed by a different guest DJ – 12 volumes since 2024, with full tracklists (437 tracks so far) on dnbdoctor.com.
+
+I think there is a story in how a small label from Slovakia built a steady release pipeline and a guest-DJ series around the darker side of DnB. Happy to do an interview, write-up or exclusive guest mix – whatever fits {medium}.
+
+Label: https://dnbdoctor.com/about
+Mixes: https://dnbdoctor.com/neurofunk-dnb-mixes
+
+Thanks for reading,
+Andrej Srna – DnB Doctor
+
+## Pitch B – premiéra (EN, Data Transmission)
+
+**Subject:** Premiere offer – {artist} – {track} (DnB Doctor, out {date})
+
+Hi Shelley,
+
+Would you be up for premiering {artist} – {track}, out on DnB Doctor on {date}? It's {1 veta o zvuku}.
+Private link: {SoundCloud private link}. Artwork, bio and press shots attached.
+
+If you also take features: {artist} is open to a short interview about {téma}.
+
+Thanks,
+Andrej Srna – DnB Doctor
+
+## Pitch C – SK médiá (SK)
+
+**Predmet:** Slovenský neurofunk label DnB Doctor – tip na článok / rozhovor
+
+Dobrý deň / Ahoj,
+
+volám sa Andrej Srna a vediem DnB Doctor, nezávislý neurofunk drum and bass label zo Slovenska (od 2018). Tento rok sme vydali 56 releasov, hlavne neurofunk singlov a EP, a od 2024 robíme mixovú sériu NEUROBANGERZ – každý diel mixuje iný hosťujúci DJ (zatiaľ 12 dielov).
+
+Myslím, že by mohol byť zaujímavý článok alebo rozhovor o tom, ako z malého slovenského labelu vydávať pravidelne pre zahraničnú neurofunk scénu. Rád dodám podklady, fotky aj exkluzívny mix.
+
+https://dnbdoctor.com/about
+
+Vďaka,
+Andrej Srna – DnB Doctor
+
+## Log
+
+| Dátum | Médium | Pitch | Stav |
+|---|---|---|---|
