@@ -44,6 +44,7 @@ const jsonLd = [
       'https://open.spotify.com/artist/64LzFVpAVFppR7Aaul9njt',
       'https://www.discogs.com/label/3976473-DNB-Doctor',
       'https://musicbrainz.org/label/cf67fe88-e923-41f9-af02-b16e6c6fd0a7',
+      'https://www.wikidata.org/wiki/Q142399998',
     ],
   },
   {

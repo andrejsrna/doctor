@@ -1,7 +1,7 @@
 # Wikidata: DnB Doctor (record label)
 
 Goal: give Google a clean entity for the label so the "dnb doctor" query stops mixing with the medical DNB qualification.
-Status: draft, not created yet (no item exists as of 2026-12-06; search "DnB Doctor" on wikidata.org returns nothing).
+Status: item **Q142399998** created 2026-12-06 (en label + description, in browser). Statements still to add: the account is new, so every API edit hits hCaptcha (wbeditentity → captcha-edit-fail) until it is autoconfirmed (4 days + 50 edits). Add them by hand in the browser or rerun via API after autoconfirm (bot password in /root/.config/wikidata/.env). Q-id is already in Organization `sameAs` on / and /about.
 
 ## Option A: QuickStatements (fastest)
 1. Log in at https://www.wikidata.org (create an account if needed).
