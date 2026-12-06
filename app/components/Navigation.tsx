@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { usePathname } from 'next/navigation'
-import { FaBandcamp, FaDiscord, FaFacebookF, FaInstagram, FaSearch, FaSoundcloud, FaSpotify, FaUser, FaYoutube } from 'react-icons/fa'
+import { FaBandcamp, FaDiscord, FaFacebookF, FaInstagram, FaSearch, FaSoundcloud, FaSpotify, FaTiktok, FaUser, FaYoutube } from 'react-icons/fa'
 import { SiBeatport } from 'react-icons/si'
 import SearchModal from './SearchModal'
 import CartDrawer from './shop/CartDrawer'
@@ -51,6 +51,7 @@ const platformLinks = [
   { title: 'Facebook', href: 'https://www.facebook.com/dnbdoctor', icon: FaFacebookF },
   { title: 'Discord', href: 'https://discord.gg/GE2HWFdgXG', icon: FaDiscord },
   { title: 'YouTube', href: 'https://www.youtube.com/@dnbdoctor1', icon: FaYoutube },
+  { title: 'TikTok', href: 'https://www.tiktok.com/@dnbdoctor1', icon: FaTiktok },
   { title: 'Spotify', href: 'https://open.spotify.com/playlist/2GD72ly17HcWc9OAEtdUBP', icon: FaSpotify },
   { title: 'SoundCloud', href: 'https://soundcloud.com/dnbdoctor', icon: FaSoundcloud },
   { title: 'Bandcamp', href: 'https://dnbdoctor.bandcamp.com/', icon: FaBandcamp },

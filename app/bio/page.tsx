@@ -37,6 +37,7 @@ const SOCIALS = [
   ['Instagram', 'https://www.instagram.com/dnbdoctor/'],
   ['SoundCloud', 'https://soundcloud.com/dnbdoctor'],
   ['YouTube', 'https://www.youtube.com/@dnbdoctor1'],
+  ['TikTok', 'https://www.tiktok.com/@dnbdoctor1'],
   ['Bandcamp', 'https://dnbdoctor.bandcamp.com/'],
   ['Beatport', 'https://www.beatport.com/label/dnb-doctor/75618'],
   ['Facebook', 'https://www.facebook.com/dnbdoctor'],

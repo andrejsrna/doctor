@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { FaDiscord, FaEnvelope, FaFacebookF, FaInstagram, FaSoundcloud } from 'react-icons/fa'
+import { FaDiscord, FaEnvelope, FaFacebookF, FaInstagram, FaSoundcloud, FaTiktok } from 'react-icons/fa'
 import { displayFont, monoFont } from '@/app/components/brandFonts'
 import ContactForm from './ContactForm'
 import styles from './contact.module.css'
@@ -12,6 +12,7 @@ const CHANNELS = [
   { name: 'Instagram', note: 'DMs & updates', href: 'https://www.instagram.com/dnbdoctor/', icon: FaInstagram },
   { name: 'Facebook', note: 'Messages & news', href: 'https://www.facebook.com/dnbdoctor', icon: FaFacebookF },
   { name: 'SoundCloud', note: 'Mixes & previews', href: 'https://soundcloud.com/dnbdoctor', icon: FaSoundcloud },
+  { name: 'TikTok', note: 'Clips & release teasers', href: 'https://www.tiktok.com/@dnbdoctor1', icon: FaTiktok },
 ]
 
 const jsonLd = {

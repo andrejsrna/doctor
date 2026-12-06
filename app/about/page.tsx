@@ -14,6 +14,7 @@ const FOUNDED = 2015
 const SOCIALS = [
   'https://www.instagram.com/dnbdoctor/',
   'https://www.youtube.com/@dnbdoctor1',
+  'https://www.tiktok.com/@dnbdoctor1',
   'https://soundcloud.com/dnbdoctor',
   'https://open.spotify.com/playlist/2GD72ly17HcWc9OAEtdUBP',
   'https://discord.gg/GE2HWFdgXG',

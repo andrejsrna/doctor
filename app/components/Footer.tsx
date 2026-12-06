@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import toast from 'react-hot-toast'
-import { FaArrowRight, FaArrowUp, FaBandcamp, FaDiscord, FaFacebookF, FaInstagram, FaSoundcloud, FaSpotify, FaYoutube } from 'react-icons/fa'
+import { FaArrowRight, FaArrowUp, FaBandcamp, FaDiscord, FaFacebookF, FaInstagram, FaSoundcloud, FaSpotify, FaTiktok, FaYoutube } from 'react-icons/fa'
 import { SiBeatport } from 'react-icons/si'
 import { subscriberApi } from '../services/subscriberApi'
 import { displayFont, monoFont } from './brandFonts'
@@ -16,6 +16,7 @@ const PLATFORMS = [
   { title: 'Facebook', href: 'https://www.facebook.com/dnbdoctor', icon: FaFacebookF },
   { title: 'Discord', href: 'https://discord.gg/GE2HWFdgXG', icon: FaDiscord },
   { title: 'YouTube', href: 'https://www.youtube.com/@dnbdoctor1', icon: FaYoutube },
+  { title: 'TikTok', href: 'https://www.tiktok.com/@dnbdoctor1', icon: FaTiktok },
   { title: 'Spotify', href: 'https://open.spotify.com/playlist/2GD72ly17HcWc9OAEtdUBP', icon: FaSpotify },
   { title: 'SoundCloud', href: 'https://soundcloud.com/dnbdoctor', icon: FaSoundcloud },
   { title: 'Bandcamp', href: 'https://dnbdoctor.bandcamp.com/', icon: FaBandcamp },

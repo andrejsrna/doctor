@@ -37,6 +37,7 @@ const jsonLd = [
       'https://www.instagram.com/dnbdoctor/',
       'https://www.facebook.com/dnbdoctor',
       'https://www.youtube.com/@dnbdoctor1',
+      'https://www.tiktok.com/@dnbdoctor1',
       'https://soundcloud.com/dnbdoctor',
       'https://dnbdoctor.bandcamp.com/',
       'https://www.beatport.com/label/dnb-doctor/75618',

@@ -32,6 +32,7 @@ const CHANNELS = [
   { name: 'YouTube', href: 'https://www.youtube.com/@dnbdoctor1' },
   { name: 'Discord', href: 'https://discord.gg/GE2HWFdgXG' },
   { name: 'Instagram', href: 'https://www.instagram.com/dnbdoctor' },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@dnbdoctor1' },
 ]
 
 /* ---------------- helpers ---------------- */
@@ -351,6 +352,23 @@ export default async function NewsPostPage({ params }: PageProps) {
       keywords: ['Drum and Bass', 'Neurofunk', ...post.categories, mixer].filter(Boolean).join(', '),
       ...(words > 0 && { wordCount: words }),
     },
+    // the YouTube player is the main media of the page → eligible for video results
+    ...(yt
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'VideoObject',
+            name: title.slice(0, 100),
+            description: excerpt(post.content, 200) || title,
+            thumbnailUrl: [`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`, ...(post.coverImageUrl ? [post.coverImageUrl] : [])],
+            uploadDate: date.toISOString(),
+            embedUrl: `https://www.youtube.com/embed/${yt}`,
+            contentUrl: `https://www.youtube.com/watch?v=${yt}`,
+            publisher: { '@type': 'Organization', name: 'DnB Doctor', url: SITE },
+            ...(isMix && { genre: 'Drum and Bass', keywords: ['neurofunk mix', 'drum and bass mix', mixer].filter(Boolean).join(', ') }),
+          },
+        ]
+      : []),
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',

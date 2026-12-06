@@ -10,6 +10,7 @@ import { soundcloudSrc, youtubeId } from '@/app/news/media'
 import { CollectionTabs } from '@/app/components/collections/CollectionView'
 import { COLLECTIONS, KINDS, countMixes, excerpt, loadCollections, type CollectionKind } from '@/app/components/collections/collections'
 import base from '@/app/components/collections/collections.module.css'
+import SeoAbout, { faqLd, type FaqItem } from '@/app/components/SeoAbout'
 import MixPlayer from './MixPlayer'
 import styles from './mixes.module.css'
 
@@ -152,6 +153,33 @@ export default async function NeurofunkDnBMixesPage() {
   const specials = mixes.filter((m) => m.vol == null)
   const tracks = mixes.reduce((n, m) => n + m.tracks, 0)
   const counts = { ...(Object.fromEntries(KINDS.map((k) => [k, all[k].length])) as Record<CollectionKind, number>), mixes: mixCount }
+  const downloads = mixes.filter((m) => m.download).length
+  const videos = mixes.filter((m) => m.video).length
+  const first = series.at(-1)
+
+  const faq: FaqItem[] = [
+    {
+      question: 'What is NEUROBANGERZ?',
+      answer: `NEUROBANGERZ is the DnB Doctor mix series: every volume is a neurofunk drum and bass set by a different guest DJ, published with a full tracklist.${series.length > 0 ? ` ${series.length} volumes are out so far.` : ''}`,
+    },
+    {
+      question: 'Where can I listen to neurofunk mixes?',
+      answer:
+        'Right here: every mix on this page plays in the browser, and each one has its own page with the tracklist and the story behind it. Many are also on the DnB Doctor SoundCloud and YouTube channels.',
+    },
+    {
+      question: 'Can I download the mixes?',
+      answer:
+        downloads > 0
+          ? `Yes, ${downloads === 1 ? 'one mix has' : `${downloads} mixes have`} a free download: enter your email on the mix page and the link arrives in your inbox. Tracks played in the mixes can be bought from the DnB Doctor shop and stores like Beatport.`
+          : 'Tracks played in the mixes can be bought from the DnB Doctor shop and stores like Beatport.',
+    },
+    {
+      question: 'How do I get my mix featured?',
+      answer:
+        'NEUROBANGERZ guests are usually DnB Doctor artists and DJs who play the label’s music. If you produce neurofunk, start by sending your tracks through the demo submission page.',
+    },
+  ]
 
   const jsonLd = [
     {
@@ -180,6 +208,7 @@ export default async function NeurofunkDnBMixesPage() {
         })),
       },
     },
+    faqLd(faq),
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -313,6 +342,35 @@ export default async function NeurofunkDnBMixesPage() {
           </>
         )}
       </section>
+
+      {/* ---------- about (intro prose + FAQ) ---------- */}
+      <SeoAbout
+        id="about-mixes"
+        faq={faq}
+        title={
+          <>
+            About these <span>neurofunk mixes</span>
+          </>
+        }
+      >
+        <p>
+          These are <strong>neurofunk drum and bass mixes</strong> from DnB Doctor, an independent{' '}
+          <Link href="/neurofunk-dnb">neurofunk</Link> label. The core is <strong>NEUROBANGERZ</strong>: a series where every volume
+          is mixed by a different guest DJ
+          {first?.date && <> — it started with Vol. {first.vol} in {new Date(first.date).getFullYear()}</>}.
+        </p>
+        <p>
+          Every mix has its own page with the full tracklist, so you can find the tracks you heard
+          {tracks > 0 && <> — {tracks} tracks listed so far</>}. Label releases in the tracklists link straight to{' '}
+          <Link href="/music">the catalogue</Link>, and the DJs link to their <Link href="/artists">artist profiles</Link>.
+          {videos > 0 && <> {videos === 1 ? 'One mix comes' : `${videos} mixes come`} with a video.</>}
+        </p>
+        <p>
+          New to the sound? Read <Link href="/neurofunk-dnb">what neurofunk is</Link>, compare it with the other{' '}
+          <Link href="/types-of-dnb">types of DnB</Link>, or meet the <Link href="/drum-and-bass-artists">drum and bass artists</Link>{' '}
+          worth knowing.
+        </p>
+      </SeoAbout>
 
       {/* ---------- tracks for DJs ---------- */}
       <section className={base.extra} aria-labelledby="dj-title">

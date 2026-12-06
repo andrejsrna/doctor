@@ -1,5 +1,11 @@
 # DnB Doctor – GSC changelog (nasadené zmeny)
 
+## 2026-12-06 – mixy: VideoObject + intro/FAQ na /neurofunk-dnb-mixes; TikTok do profilov (bod 3)
+- **Baseline:** /neurofunk-dnb-mixes poz. ~9; mix články bez VideoObject (NB12 mal len NewsArticle).
+- **Zmena:** každý news článok s YouTube videom má JSON-LD VideoObject (thumbnail z i.ytimg, embedUrl, uploadDate) → nárok na video výsledky. /neurofunk-dnb-mixes dostal server-rendered sekciu „About these neurofunk mixes“ (čísla z DB: vol., tracky, videá) + FAQPage, odkazy na /neurofunk-dnb, /types-of-dnb, /drum-and-bass-artists.
+- **Brand:** TikTok @dnbdoctor1 v Organization `sameAs` (/ a /about), ikony v hlavičke a pätičke, /contact, /bio, news share, mesačný newsletter.
+- **Review:** ~2027-01-20.
+
 ## 2026-12-06 – nová stránka /drum-and-bass-artists + brand entity (body 1 a 2 decembrového plánu)
 - **Baseline (GSC 5. 9. – 4. 12.):** stránka neexistovala. `neurofunk artists` 3 kl / 288 zobr / poz. 8,1; brand `dnb doctor` 62 kl / 427 zobr / poz. 3,1.
 - **Cieľ:** `drum and bass artists` (GB 900/mes.), `best drum and bass artists` 80, `uk drum and bass artists` 60, `famous drum and bass artists` 50, `liquid drum and bass artists` 40 (search.andrejsrna.sk).
