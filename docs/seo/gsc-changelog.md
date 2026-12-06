@@ -1,5 +1,12 @@
 # DnB Doctor – GSC changelog (nasadené zmeny)
 
+## 2026-12-06 – nová stránka /drum-and-bass-artists + brand entity (body 1 a 2 decembrového plánu)
+- **Baseline (GSC 5. 9. – 4. 12.):** stránka neexistovala. `neurofunk artists` 3 kl / 288 zobr / poz. 8,1; brand `dnb doctor` 62 kl / 427 zobr / poz. 3,1.
+- **Cieľ:** `drum and bass artists` (GB 900/mes.), `best drum and bass artists` 80, `uk drum and bass artists` 60, `famous drum and bass artists` 50, `liquid drum and bass artists` 40 (search.andrejsrna.sk).
+- **Zmena:** guide /drum-and-bass-artists (pionieri, veľké mená, tabuľka podľa štýlu s odkazmi na /liquid-dnb, /types-of-dnb#…, /neurofunk-dnb#artists; UK a zahraničie; roster DnB Doctor z DB; FAQ). JSON-LD Article + ItemList + FAQPage + Breadcrumb. Sitemap 0.8, Footer Learn, odkaz z /artists.
+- **Brand:** SERP „dnb doctor“ zaberá indická lekárska kvalifikácia DNB (Diplomate of National Board), preto poz. 3. Organization `sameAs` (/ a /about) doplnené o Spotify artist profil, Discogs label a MusicBrainz label, aby Google spojil entitu labelu.
+- **Review:** ~2027-01-20.
+
 ## 2026-11-22 – intro + FAQ na /music a /artists (body 3 a 4 novembrového plánu)
 - Baseline GSC: `new drum and bass releases` 178 / 9,6, `dnb releases` 111 / 9,5, `new dnb releases` 78 / 8,9, `latest dnb releases` 52 / 9,2, `new drum and bass songs 2026` 70 / 8,5; `neurofunk artists` 277 / 8,5, `neurofunk artist` 115 / 15,6, `neurofunk dnb artists` 49 / 5,6, `best neurofunk artists` 48 / 6,9.
 - Nový zdieľaný server komponent `app/components/SeoAbout.tsx` (intro + FAQ accordion, FAQPage JSON-LD).

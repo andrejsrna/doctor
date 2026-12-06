@@ -208,7 +208,8 @@ export default async function ArtistsPage() {
         <p>
           <strong>Neurofunk artists</strong> make the dark, technical side of drum and bass: precise two-step drums at 174 BPM and heavily
           designed, modulated basslines. The scene&apos;s reference names include {list(SCENE)} — more about them in the{' '}
-          <Link href="/neurofunk-dnb#artists">neurofunk guide</Link>.
+          <Link href="/neurofunk-dnb#artists">neurofunk guide</Link>. For the big names across every style, see{' '}
+          <Link href="/drum-and-bass-artists">the best drum and bass artists</Link>.
         </p>
         <p>
           The {total} producers above are the DnB Doctor roster

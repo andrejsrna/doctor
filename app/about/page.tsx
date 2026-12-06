@@ -17,6 +17,9 @@ const SOCIALS = [
   'https://soundcloud.com/dnbdoctor',
   'https://open.spotify.com/playlist/2GD72ly17HcWc9OAEtdUBP',
   'https://discord.gg/GE2HWFdgXG',
+  'https://open.spotify.com/artist/64LzFVpAVFppR7Aaul9njt',
+  'https://www.discogs.com/label/3976473-DNB-Doctor',
+  'https://musicbrainz.org/label/cf67fe88-e923-41f9-af02-b16e6c6fd0a7',
 ]
 
 const FEATURED_CREW = [
