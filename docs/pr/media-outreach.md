@@ -1,7 +1,7 @@
 # DnB Doctor – media outreach (nezávislé zdroje pre brand / neskôr Wikipédiu)
 
 Cieľ: 3–4 nezávislé články o labeli (nie len premiéra jedného tracku s copy-paste textom).
-Stav: **pripravené, nič neodoslané.** Posielať 1:1 z dnbdoctor1@gmail.com, max 2–3 týždenne, follow-up raz po ~10 dňoch.
+Stav: **schválené 2026-12-07, posiela sa po dávkach.** Posielať 1:1 z dnbdoctor1@gmail.com, max 2–3 týždenne, follow-up raz po ~10 dňoch.
 Fakty v pitchi overené na live webe 2026-12-07 (/music FAQ, /neurofunk-dnb-mixes); pred odoslaním čísla obnoviť.
 
 ## Kontakty
@@ -71,3 +71,6 @@ Andrej Srna – DnB Doctor
 
 | Dátum | Médium | Pitch | Stav |
 |---|---|---|---|
+| 2026-12-07 | Data Transmission (shelley@) | A | odoslané, follow-up ~16. 12. |
+| 2026-12-07 | Drum&Bass Slovensko (ahoj@) | C | odoslané, follow-up ~16. 12. |
+| plán 2026-12-16 | Rádio_FM (studio@), DRUM & BASS Slovakia (event@) | C | dávka 2 (cron) |
