@@ -1,5 +1,12 @@
 # DnB Doctor – GSC changelog (nasadené zmeny)
 
+## 2026-12-07 – nová stránka /jump-up-dnb (bod 4 decembrového plánu)
+- **Baseline:** stránka neexistovala; jump-up len ako sekcia /types-of-dnb#jump-up. GSC bez kliknutí na jump-up dopyty.
+- **Cieľ (search.andrejsrna.sk, GB):** `jump up dnb` 50, `jump up drum and bass` 50, `jump up dnb sample pack free download` 40, `what is jump up dnb` 20, `jump up dnb artists` 10.
+- **Zmena:** guide /jump-up-dnb podľa vzoru /liquid-dnb (definícia, zvuk, jump up vs neurofunk tabuľka, pôvod – Ganja Kru „Super Sharp Shooter“ 1996, artisti a labely, FAQ 6× vrátane free sample pack → /sample-packs). JSON-LD Article (about = Wikidata Q46649) + FAQPage + Breadcrumb. Sitemap 0.8, Footer Learn; odkazy z /types-of-dnb (Jump up DnB guide), /drum-and-bass-artists, /what-is-drum-and-bass, /neurofunk-dnb.
+- **Brand:** rok založenia na webe zmenený 2015 → 2018 (/about, /submit-demo), zhodne s Wikidata Q142399998; Q-id pridané do Organization `sameAs`.
+- **Review:** ~2027-01-20.
+
 ## 2026-12-06 – mixy: VideoObject + intro/FAQ na /neurofunk-dnb-mixes; TikTok do profilov (bod 3)
 - **Baseline:** /neurofunk-dnb-mixes poz. ~9; mix články bez VideoObject (NB12 mal len NewsArticle).
 - **Zmena:** každý news článok s YouTube videom má JSON-LD VideoObject (thumbnail z i.ytimg, embedUrl, uploadDate) → nárok na video výsledky. /neurofunk-dnb-mixes dostal server-rendered sekciu „About these neurofunk mixes“ (čísla z DB: vol., tracky, videá) + FAQPage, odkazy na /neurofunk-dnb, /types-of-dnb, /drum-and-bass-artists.

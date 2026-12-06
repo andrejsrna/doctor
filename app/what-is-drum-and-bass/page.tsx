@@ -41,7 +41,7 @@ const TOC = [
 
 
 /** Subgenres with their own guide link there; the rest go to their /types-of-dnb section. */
-const GUIDE: Record<string, string> = { liquid: '/liquid-dnb', neurofunk: '/neurofunk-dnb' }
+const GUIDE: Record<string, string> = { liquid: '/liquid-dnb', neurofunk: '/neurofunk-dnb', 'jump-up': '/jump-up-dnb' }
 
 /** Artists match the "Where to start" boxes on /types-of-dnb. */
 const SUBGENRES = [

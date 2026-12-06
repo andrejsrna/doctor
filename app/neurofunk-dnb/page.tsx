@@ -254,7 +254,7 @@ export default function NeurofunkDnbPage() {
               </tr>
               <tr>
                 <th scope="row">
-                  <Link href="/types-of-dnb#jump-up" style={{ color: 'inherit', textDecoration: 'none' }}>
+                  <Link href="/jump-up-dnb" style={{ color: 'inherit', textDecoration: 'none' }}>
                     Jump-Up
                   </Link>
                 </th>

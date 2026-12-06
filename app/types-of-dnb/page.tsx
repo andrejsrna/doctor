@@ -99,6 +99,7 @@ const TYPES: DnbType[] = [
     forYouIf: 'You want high energy, wobbly bass riffs, and music that makes you jump.',
     artists: ['DJ Hazard', 'Macky Gee', 'Kanine', 'Bladerunner'],
     labels: ['Playaz', 'Low Down Deep'],
+    more: { href: '/jump-up-dnb', text: 'Jump up DnB guide' },
   },
   {
     slug: 'jungle',
