@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { FaShoppingCart, FaTimes } from 'react-icons/fa'
-import { addToCart, CART_OPEN, cartTotal, formatMoney, removeFromCart, type CartItem } from '@/lib/shop/cart'
+import { addToCart, CART_ADDED, CART_OPEN, cartTotal, formatMoney, removeFromCart, type CartItem } from '@/lib/shop/cart'
 import { useCart } from './AddToCartButton'
 import { DeliveryConsent } from './BuyButton'
 import { shopItem, trackShop } from '@/app/utils/shopAnalytics'
@@ -17,11 +17,29 @@ export default function CartDrawer({ buttonClassName }: { buttonClassName?: stri
   const [consent, setConsent] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  // "Added to cart" toast: buyers keep browsing and pay once for everything (one checkout, one invoice).
+  const [added, setAdded] = useState<{ titles: string[]; at: number } | null>(null)
 
   const open = useCallback(() => {
+    setAdded(null)
     const d = ref.current
     if (d && !d.open) d.showModal()
   }, [])
+
+  useEffect(() => {
+    const onAdded = (e: Event) => {
+      const titles = (e as CustomEvent<{ titles?: string[] }>).detail?.titles ?? []
+      if (titles.length) setAdded({ titles, at: Date.now() })
+    }
+    window.addEventListener(CART_ADDED, onAdded)
+    return () => window.removeEventListener(CART_ADDED, onAdded)
+  }, [])
+
+  useEffect(() => {
+    if (!added) return
+    const t = window.setTimeout(() => setAdded(null), 7000)
+    return () => window.clearTimeout(t)
+  }, [added])
 
   useEffect(() => {
     const d = ref.current
@@ -90,6 +108,30 @@ export default function CartDrawer({ buttonClassName }: { buttonClassName?: stri
           </span>
         )}
       </button>
+      {added && items.length > 0 && (
+        <div
+          role="status"
+          className="fixed right-3 top-[72px] z-[60] w-[min(calc(100vw-1.5rem),22rem)] border border-[#39ff14]/50 bg-[#0b0b0f]/95 p-4 text-left text-[#e8e8ec] shadow-[6px_6px_0_rgba(155,94,255,0.45)] backdrop-blur xl:top-[92px]"
+        >
+          <p className="m-0 font-mono text-[11px] uppercase tracking-[0.2em] text-[#39ff14]">
+            Added to cart{added.titles.length > 1 ? ` · ${added.titles.length} items` : ''}
+          </p>
+          <p className="m-0 mt-1 truncate font-bold text-white">
+            {added.titles.length > 1 ? added.titles.map((t) => t.replace(/\s*\(WAV\)$/, '')).join(', ') : added.titles[0].replace(/\s*\(WAV\)$/, '')}
+          </p>
+          <p className="m-0 mt-1 text-sm text-gray-300">
+            {items.length} {items.length === 1 ? 'item' : 'items'} · {total}. Add more and pay once.
+          </p>
+          <div className="mt-3 flex gap-2">
+            <button type="button" onClick={open} className="flex-1 bg-[#39ff14] px-3 py-2 font-mono text-xs font-bold uppercase tracking-widest text-black hover:opacity-90">
+              Checkout · {total}
+            </button>
+            <button type="button" onClick={() => setAdded(null)} className="border border-white/20 px-3 py-2 font-mono text-xs uppercase tracking-widest hover:bg-white/5">
+              Keep browsing
+            </button>
+          </div>
+        </div>
+      )}
       <dialog
         ref={ref}
         aria-labelledby={titleId}

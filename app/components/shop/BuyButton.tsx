@@ -4,6 +4,8 @@ import { useEffect, useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import { FaShoppingCart } from 'react-icons/fa'
 import { shopItem, trackShop } from '@/app/utils/shopAnalytics'
+import { openCart, readCart } from '@/lib/shop/cart'
+import { addOffers } from './AddToCartButton'
 
 export type BuyOffer = { productSlug: string; title: string; price: string; compareAt?: string | null; amount?: number; amountCents?: number; currency?: string; type?: string; image?: string | null; href?: string | null; preview?: string | null; bundle?: Omit<BuyOffer, 'bundle' | 'preview'> | null }
 
@@ -54,7 +56,17 @@ export default function BuyButton({ offer, className, label }: { offer: BuyOffer
 
   return (
     <>
-      <button type="button" className={className} onClick={() => ref.current?.showModal()}>
+      <button
+        type="button"
+        className={className}
+        onClick={() => {
+          // Something else is already in the cart: buy everything in one checkout instead of a separate payment.
+          if (readCart().some((i) => i.slug !== offer.productSlug)) {
+            addOffers([offer])
+            openCart()
+          } else ref.current?.showModal()
+        }}
+      >
         <FaShoppingCart aria-hidden="true" /> {label ?? `Buy · ${offer.price}`}
       </button>
       <dialog
@@ -91,6 +103,21 @@ export default function BuyButton({ offer, className, label }: { offer: BuyOffer
               Cancel
             </button>
           </div>
+          <p className="border-t border-white/10 pt-4 text-sm text-gray-300">
+            Buying more than one?{' '}
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                ref.current?.close()
+                addOffers([offer])
+              }}
+              className="font-mono text-xs font-bold uppercase tracking-widest text-[#39ff14] underline underline-offset-4 hover:opacity-80 disabled:opacity-40"
+            >
+              Add to cart and keep browsing
+            </button>
+            <span className="block pt-1 text-xs text-gray-400">Pay once for all your tracks.</span>
+          </p>
         </div>
       </dialog>
     </>

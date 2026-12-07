@@ -95,3 +95,16 @@ export const serverCart = () => EMPTY
 export const addToCart = (item: CartItem) => write(withItem(readCart(), item))
 export const removeFromCart = (slugs: string[]) => write(readCart().filter((i) => !slugs.includes(i.slug)))
 export const openCart = () => window.dispatchEvent(new Event(CART_OPEN))
+
+/** Fired after items were added without opening the cart: the header shows a short "Added" toast. */
+export const CART_ADDED = 'dnbd-cart-added'
+export const announceAdded = (titles: string[]) => window.dispatchEvent(new CustomEvent(CART_ADDED, { detail: { titles } }))
+
+/** Add several products at once (an EP's tracks, a mix's releases). Returns the items that were new. */
+export function addManyToCart(list: CartItem[]) {
+  let items = readCart()
+  const before = new Set(items.map((i) => i.slug))
+  for (const i of list) items = withItem(items, i)
+  write(items)
+  return list.filter((i) => !before.has(i.slug) && items.some((x) => x.slug === i.slug))
+}

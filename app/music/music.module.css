@@ -760,6 +760,36 @@
   color: var(--c-green);
 }
 
+.cardAdd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  margin-top: 0.55rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgb(57 255 20 / 55%);
+  background: transparent;
+  color: var(--c-green);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 120ms, color 120ms;
+}
+
+.cardAdd:hover,
+.cardAdd:focus-visible {
+  background: var(--c-green);
+  color: #050505;
+}
+
+.cardAdd[data-in-cart] {
+  border-color: rgb(255 255 255 / 25%);
+  color: rgb(255 255 255 / 70%);
+}
+
 .link:hover .cover,
 .link:focus-visible .cover {
   border-color: var(--c-green);

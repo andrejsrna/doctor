@@ -10,6 +10,8 @@ import { shortDate } from '@/app/utils/shortDate'
 import { djLinks, withBeatportAffiliate } from '@/lib/affiliates'
 import { trackEvent, trackStreamingClick } from '@/app/utils/analytics'
 import { resolveCategory } from './slugify'
+import AddToCartButton from '@/app/components/shop/AddToCartButton'
+import { formatMoney } from '@/lib/shop/cart'
 import styles from './music.module.css'
 
 export type CatalogRelease = {
@@ -26,6 +28,8 @@ export type CatalogRelease = {
   free: boolean
   /** Lowest WAV price in our shop, formatted; null when not sold here. */
   from?: string | null
+  /** Headline product for the card's quick "add to cart" (single WAV, EP/album or pack bundle). */
+  buy?: { slug: string; title: string; cents: number; currency: string } | null
 }
 
 export type CatalogCategory = { slug: string; label: string; count: number }
@@ -418,8 +422,23 @@ export default function MusicCatalog({
                       </span>
                       <span className={styles.cardTitle}>{r.title}</span>
                       {r.artist && <span className={styles.cardArtist}>{r.artist}</span>}
-                      {r.from && !r.free && <span className={styles.cardPrice}>WAV from {r.from}</span>}
+                      {r.from && !r.free && !r.buy && <span className={styles.cardPrice}>WAV from {r.from}</span>}
                     </Link>
+                    {r.buy && (
+                      <AddToCartButton
+                        compact
+                        className={styles.cardAdd}
+                        offer={{
+                          productSlug: r.buy.slug,
+                          title: r.buy.title,
+                          price: formatMoney(r.buy.cents, r.buy.currency),
+                          amountCents: r.buy.cents,
+                          currency: r.buy.currency.toUpperCase(),
+                          image: r.cover,
+                          href: `/music/${r.slug}`,
+                        }}
+                      />
+                    )}
                     {r.preview && (
                       <button
                         type="button"

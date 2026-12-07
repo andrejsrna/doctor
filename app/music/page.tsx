@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma'
 import { plainTitle, primaryArtist, splitTitle } from '@/app/components/hero/releaseMeta'
 import MusicCatalog, { type CatalogRelease, type CatalogCategory } from './MusicCatalog'
 import { slugify } from './slugify'
+import { stripeConfigured } from '@/lib/shop/stripe'
 import Link from 'next/link'
 import SeoAbout, { faqLd, type FaqItem } from '@/app/components/SeoAbout'
 
@@ -17,6 +18,16 @@ const LABELS: Record<string, string> = {
   Albums: 'Albums',
   'Music Packs': 'Music packs',
   'Sample Packs': 'Sample packs',
+}
+
+const MULTI = new Set(["EP's", 'Albums'])
+
+/** The release's headline product (same rule as offersForRelease): a pack/EP bundle, or a single's only track. */
+function quickBuy(r: { slug: string; categories: string[]; releaseType: string | null; products: { slug: string; title: string; type: string; priceCents: number; currency: string }[] }) {
+  if (r.releaseType === 'FREE_DOWNLOAD' || !stripeConfigured()) return null
+  const tracks = r.products.filter((p) => p.type === 'TRACK')
+  const main = r.products.find((p) => p.type !== 'TRACK') ?? (tracks.length === 1 && !r.categories.some((c) => MULTI.has(c)) ? tracks[0] : null)
+  return main && main.priceCents > 0 ? { slug: main.slug, title: main.title, cents: main.priceCents, currency: main.currency } : null
 }
 
 async function load() {
@@ -40,7 +51,11 @@ async function load() {
         beatport: true,
         spotify: true,
         releaseType: true,
-        products: { where: { active: true, fileKey: { not: null } }, select: { priceCents: true, currency: true } },
+        products: {
+          where: { active: true, fileKey: { not: null } },
+          orderBy: [{ position: 'asc' }, { createdAt: 'asc' }],
+          select: { slug: true, title: true, type: true, priceCents: true, currency: true },
+        },
       },
     })
     const releases: CatalogRelease[] = rows.map((r) => {
@@ -64,6 +79,7 @@ async function load() {
               return new Intl.NumberFormat('en-IE', { style: 'currency', currency: low.currency.toUpperCase() }).format(low.priceCents / 100)
             })()
           : null,
+        buy: quickBuy(r),
       }
     })
     const tally = new Map<string, number>()

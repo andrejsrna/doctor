@@ -718,6 +718,62 @@ button.dlBtn:disabled:hover {
   border-color: var(--c-green);
 }
 
+.fmGrid > li {
+  display: flex;
+  flex-direction: column;
+}
+
+.fmGrid > li > .fmCard {
+  flex: 1;
+  height: auto;
+}
+
+.fmAdd,
+.fmAll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgb(57 255 20 / 55%);
+  background: transparent;
+  color: var(--c-green);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 120ms, color 120ms;
+}
+
+.fmAdd {
+  border-top: 0;
+}
+
+.fmAll {
+  margin-top: 1rem;
+  background: var(--c-green);
+  color: #050505;
+}
+
+.fmAdd:hover,
+.fmAdd:focus-visible {
+  background: var(--c-green);
+  color: #050505;
+}
+
+.fmAll:hover {
+  opacity: 0.9;
+}
+
+.fmAdd[data-in-cart],
+.fmAll[data-in-cart] {
+  border-color: rgb(255 255 255 / 25%);
+  background: transparent;
+  color: rgb(255 255 255 / 70%);
+}
+
 .fmCard[data-merch]:hover {
   border-color: var(--c-crimson);
 }

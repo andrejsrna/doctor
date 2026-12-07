@@ -15,6 +15,7 @@ import { offerForRelease } from '@/lib/shop/catalog'
 import { listMerch } from '@/lib/shop/printful'
 import { MERCH_COPY } from '@/app/merch/copy'
 import styles from './post.module.css'
+import AddToCartButton, { AddAllToCartButton } from '@/app/components/shop/AddToCartButton'
 import { shortDate } from '@/app/utils/shortDate'
 import { soundcloudSrc, youtubeId } from '../media'
 
@@ -240,6 +241,7 @@ async function mixShop(hrefs: string[]) {
           artists: cut < 0 ? '' : t.slice(0, cut).trim(),
           image: getReleaseImageUrl(r) ?? null,
           price: offer?.price ?? null,
+          offer,
         }
       }),
   )
@@ -328,6 +330,7 @@ export default async function NewsPostPage({ params }: PageProps) {
   const download = isMix && post.mixDownloadUrl ? post.mixDownloadUrl : null
   const dlExt = download?.split('?')[0].split('.').pop()?.toUpperCase()
   const shop = isMix ? await mixShop(tracks.flatMap((t) => (t.href ? [t.href] : []))) : null
+  const buyable = shop?.releases.flatMap((r) => (r.offer ? [r.offer] : [])) ?? []
   const mixer = post.mixArtist?.name || post.relatedArtistName || null
   const dj = djLinks(post.djLinks)
 
@@ -494,6 +497,7 @@ export default async function NewsPostPage({ params }: PageProps) {
                 </h2>
                 {shop.releases.length > 0 && <span className={styles.muted}>Stream or own the WAV</span>}
               </div>
+              {buyable.length > 1 && <AddAllToCartButton offers={buyable} className={styles.fmAll} label="Add all to cart" />}
               <ul className={styles.fmGrid}>
                 {shop.releases.map((r) => (
                   <li key={r.slug}>
@@ -503,8 +507,9 @@ export default async function NewsPostPage({ params }: PageProps) {
                       </span>
                       <span className={styles.fmTitle}>{r.title}</span>
                       {r.artists && <span className={styles.fmMeta}>{r.artists}</span>}
-                      <span className={styles.fmCta}>{r.price ? `Buy WAV · ${r.price}` : 'Listen'} →</span>
+                      <span className={styles.fmCta}>{r.price ? `WAV · ${r.price}` : 'Listen'} →</span>
                     </Link>
+                    {r.offer && <AddToCartButton offer={r.offer} compact className={styles.fmAdd} />}
                   </li>
                 ))}
                 {shop.merch && (
