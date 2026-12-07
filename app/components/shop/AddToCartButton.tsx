@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react'
 import { FaCartPlus, FaCheck, FaPlus } from 'react-icons/fa'
-import { addManyToCart, announceAdded, openCart, readCart, serverCart, subscribeCart, type CartItem } from '@/lib/shop/cart'
+import { addManyToCart, announceAdded, cartTotal, formatMoney, openCart, readCart, serverCart, subscribeCart, withItem, type CartItem } from '@/lib/shop/cart'
 import type { BuyOffer } from './BuyButton'
 import { shopItem, trackShop } from '@/app/utils/shopAnalytics'
 
@@ -20,8 +20,9 @@ export function toCartItem(offer: BuyOffer): CartItem {
     currency: (offer.currency ?? 'EUR').toLowerCase(),
     image: offer.image ?? null,
     href: offer.href ?? null,
+    type: offer.type,
     bundle: b
-      ? { slug: b.productSlug, title: b.title, price: b.price, amountCents: cents(b), currency: (b.currency ?? 'EUR').toLowerCase(), image: b.image ?? null, href: b.href ?? null }
+      ? { slug: b.productSlug, title: b.title, price: b.price, amountCents: cents(b), currency: (b.currency ?? 'EUR').toLowerCase(), image: b.image ?? null, href: b.href ?? null, type: b.type }
       : null,
   }
 }
@@ -61,9 +62,9 @@ export function AddAllToCartButton({ offers, className, label }: { offers: BuyOf
   const items = useCart()
   const missing = offers.filter((o) => !items.some((i) => i.slug === o.productSlug))
   if (offers.length < 2) return null
-  const total = new Intl.NumberFormat('en-IE', { style: 'currency', currency: (offers[0].currency ?? 'EUR').toUpperCase() }).format(
-    missing.reduce((s, o) => s + cents(o), 0) / 100,
-  )
+  // What the cart total grows by, multi-buy discount included.
+  const after = missing.map(toCartItem).reduce(withItem, items)
+  const total = formatMoney(cartTotal(after) - cartTotal(items), offers[0].currency ?? 'EUR')
   return (
     <button type="button" className={className} data-in-cart={missing.length ? undefined : ''} onClick={() => (missing.length ? addOffers(missing) : openCart())}>
       {missing.length ? <FaCartPlus aria-hidden="true" /> : <FaCheck aria-hidden="true" />}{' '}

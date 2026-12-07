@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { createCheckoutSession, stripeConfigured } from '@/lib/shop/stripe'
 import { SITE } from '@/lib/shop/emails'
-import { parseProductSlugs } from '@/lib/shop/cart'
+import { chargedCents, MULTI_BUY, multiBuyActive, parseProductSlugs } from '@/lib/shop/cart'
 import { attributionFrom } from '@/lib/attribution'
 
 export const dynamic = 'force-dynamic'
@@ -39,14 +39,17 @@ export async function POST(request: NextRequest) {
   const currency = products[0].currency
   if (products.some((p) => p.currency !== currency)) return NextResponse.json({ error: 'Items in different currencies cannot be paid together' }, { status: 400, headers: noStore })
 
-  // Prices always come from the DB, never from the client.
+  // Prices always come from the DB, never from the client. Multi-buy (3+ tracks) lowers each track's charged price,
+  // so the order items, Stripe lines, receipt and invoice all carry the same discounted unit price.
+  const charged = chargedCents(products.map((p) => ({ type: p.type, slug: p.slug, amountCents: p.priceCents })))
+  const multi = multiBuyActive(products.map((p) => ({ type: p.type, slug: p.slug })))
   const order = await prisma.order.create({
     data: {
-      amountTotal: products.reduce((sum, p) => sum + p.priceCents, 0),
+      amountTotal: charged.reduce((sum, c) => sum + c, 0),
       currency,
       withdrawalConsentAt: new Date(),
       attribution: attributionFrom(request) ?? undefined,
-      items: { create: products.map((p) => ({ productId: p.id, title: p.title, priceCents: p.priceCents })) },
+      items: { create: products.map((p, i) => ({ productId: p.id, title: p.title, priceCents: charged[i] })) },
     },
   })
 
@@ -57,14 +60,14 @@ export async function POST(request: NextRequest) {
     const session = await createCheckoutSession(
       {
         mode: 'payment',
-        line_items: products.map((product) => ({
+        line_items: products.map((product, i) => ({
           quantity: 1,
           price_data: {
             currency: product.currency,
-            unit_amount: product.priceCents,
+            unit_amount: charged[i],
             product_data: {
               name: product.title,
-              description: 'Digital download',
+              description: multi && charged[i] < product.priceCents ? `Digital download · ${MULTI_BUY.minTracks}+ tracks −${MULTI_BUY.percent} %` : 'Digital download',
               ...(product.release?.coverImageUrl?.startsWith('https://') ? { images: [product.release.coverImageUrl] } : {}),
             },
           },

@@ -125,7 +125,9 @@ export default function TermsPage() {
                 Digital products on this website are sold by <strong>Andrej Srna</strong>, Sokolská 11, 811 04 Bratislava,
                 Slovakia, as a private individual (contact:{' '}
                 <a href="mailto:dnbdoctor1@gmail.com" className="text-purple-500 hover:text-purple-400">dnbdoctor1@gmail.com</a>).
-                The seller is not a VAT payer; prices shown are final.
+                The seller is not a VAT payer; prices shown are final. When one order contains three or more single tracks
+                (WAV), each of those tracks is 20&nbsp;% off; the discount is applied automatically and shown in the cart and at
+                checkout. Release bundles and sample packs are not discounted.
               </p>
               <ul>
                 <li>

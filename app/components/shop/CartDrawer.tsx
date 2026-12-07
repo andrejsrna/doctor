@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { FaShoppingCart, FaTimes } from 'react-icons/fa'
-import { addToCart, CART_ADDED, CART_OPEN, cartTotal, formatMoney, removeFromCart, type CartItem } from '@/lib/shop/cart'
+import { addToCart, CART_ADDED, CART_OPEN, cartSubtotal, cartTotal, chargedCents, formatMoney, isTrack, MULTI_BUY, removeFromCart, type CartItem } from '@/lib/shop/cart'
 import { useCart } from './AddToCartButton'
 import { DeliveryConsent } from './BuyButton'
 import { shopItem, trackShop } from '@/app/utils/shopAnalytics'
@@ -64,6 +64,13 @@ export default function CartDrawer({ buttonClassName }: { buttonClassName?: stri
 
   const currency = items[0]?.currency ?? 'eur'
   const total = formatMoney(cartTotal(items), currency)
+  const charged = chargedCents(items)
+  const saved = cartSubtotal(items) - cartTotal(items)
+  const tracks = items.filter(isTrack).length
+  const toGo = MULTI_BUY.minTracks - tracks
+  // Shown while 1-2 single tracks are in the cart: how close the buyer is to the multi-buy price.
+  const nudge = tracks > 0 && toGo > 0 ? `Add ${toGo} more ${toGo === 1 ? 'track' : 'tracks'} and get ${MULTI_BUY.percent} % off every track.` : null
+  const dealLine = saved > 0 ? `${MULTI_BUY.minTracks}+ tracks · −${MULTI_BUY.percent} % on every track · you save ${formatMoney(saved, currency)}` : null
 
   // Tracks of an EP/album whose whole release isn't in the cart: offer the swap.
   const upgrades = Object.values(
@@ -120,7 +127,7 @@ export default function CartDrawer({ buttonClassName }: { buttonClassName?: stri
             {added.titles.length > 1 ? added.titles.map((t) => t.replace(/\s*\(WAV\)$/, '')).join(', ') : added.titles[0].replace(/\s*\(WAV\)$/, '')}
           </p>
           <p className="m-0 mt-1 text-sm text-gray-300">
-            {items.length} {items.length === 1 ? 'item' : 'items'} · {total}. Add more and pay once.
+            {items.length} {items.length === 1 ? 'item' : 'items'} · {total}. {dealLine ? `You save ${formatMoney(saved, currency)} with ${MULTI_BUY.minTracks}+ tracks.` : nudge ?? 'Add more and pay once.'}
           </p>
           <div className="mt-3 flex gap-2">
             <button type="button" onClick={open} className="flex-1 bg-[#39ff14] px-3 py-2 font-mono text-xs font-bold uppercase tracking-widest text-black hover:opacity-90">
@@ -160,7 +167,7 @@ export default function CartDrawer({ buttonClassName }: { buttonClassName?: stri
           ) : (
             <>
               {upgrades.map((u) => {
-                const diff = u.bundle.amountCents - cartTotal(u.tracks)
+                const diff = u.bundle.amountCents - cartSubtotal(u.tracks)
                 return (
                   <div key={u.bundle.slug} className="mx-6 mt-4 border border-[#39ff14]/40 bg-[#39ff14]/[0.06] p-4">
                     <p className="m-0 font-mono text-xs uppercase tracking-[0.2em] text-[#39ff14]">Get the whole release</p>
@@ -176,7 +183,7 @@ export default function CartDrawer({ buttonClassName }: { buttonClassName?: stri
                 )
               })}
               <ul className="flex-1 divide-y divide-white/10 overflow-y-auto px-6">
-                {items.map((i) => (
+                {items.map((i, idx) => (
                   <li key={i.slug} className="flex items-center gap-4 py-4">
                     {i.image ? (
                       <Image src={i.image} alt="" width={64} height={64} className="h-16 w-16 shrink-0 object-cover" />
@@ -189,7 +196,15 @@ export default function CartDrawer({ buttonClassName }: { buttonClassName?: stri
                       ) : (
                         <p className="m-0 truncate font-bold text-white">{i.title}</p>
                       )}
-                      <p className="m-0 font-mono text-sm text-gray-300">{i.price}</p>
+                      <p className="m-0 font-mono text-sm text-gray-300">
+                        {charged[idx] < i.amountCents ? (
+                          <>
+                            <s className="text-gray-500">{i.price}</s> <span className="text-[#39ff14]">{formatMoney(charged[idx], i.currency)}</span>
+                          </>
+                        ) : (
+                          i.price
+                        )}
+                      </p>
                     </div>
                     <button type="button" onClick={() => removeFromCart([i.slug])} disabled={busy} className="font-mono text-xs uppercase tracking-widest text-gray-400 underline-offset-4 hover:text-[#ff004d] hover:underline disabled:opacity-40">
                       Remove
@@ -198,6 +213,11 @@ export default function CartDrawer({ buttonClassName }: { buttonClassName?: stri
                 ))}
               </ul>
               <div className="space-y-4 border-t border-white/10 px-6 py-5">
+                {(dealLine || nudge) && (
+                  <p className={`m-0 border px-3 py-2 font-mono text-xs uppercase tracking-widest ${dealLine ? 'border-[#39ff14]/50 text-[#39ff14]' : 'border-white/15 text-gray-300'}`}>
+                    {dealLine ?? nudge}
+                  </p>
+                )}
                 <div className="flex items-baseline justify-between">
                   <span className="font-mono text-xs uppercase tracking-[0.2em] text-gray-400">Total · final price</span>
                   <span className="text-2xl font-bold text-white">{total}</span>

@@ -14,6 +14,7 @@ import styles from './release.module.css'
 import { shortDate } from '@/app/utils/shortDate'
 import BuyButton, { type BuyOffer } from '@/app/components/shop/BuyButton'
 import AddToCartButton from '@/app/components/shop/AddToCartButton'
+import { MULTI_BUY } from '@/lib/shop/cart'
 import { shopItem, trackShop } from '@/app/utils/shopAnalytics'
 import { PreviewButton } from '@/app/components/collections/CollectionClient'
 
@@ -373,6 +374,11 @@ export default function ReleaseHero(props: ReleaseHeroProps) {
                     <li>Instant download</li>
                     <li>Re-download anytime</li>
                     <li>Secure checkout by Stripe</li>
+                    {(offer?.type === 'TRACK' || trackOffers.length > 0) && (
+                      <li>
+                        {MULTI_BUY.minTracks}+ tracks · −{MULTI_BUY.percent} %
+                      </li>
+                    )}
                   </ul>
                 </div>
               )}

@@ -29,7 +29,7 @@ export type CatalogRelease = {
   /** Lowest WAV price in our shop, formatted; null when not sold here. */
   from?: string | null
   /** Headline product for the card's quick "add to cart" (single WAV, EP/album or pack bundle). */
-  buy?: { slug: string; title: string; cents: number; currency: string } | null
+  buy?: { slug: string; title: string; cents: number; currency: string; type: string } | null
 }
 
 export type CatalogCategory = { slug: string; label: string; count: number }
@@ -434,6 +434,7 @@ export default function MusicCatalog({
                           price: formatMoney(r.buy.cents, r.buy.currency),
                           amountCents: r.buy.cents,
                           currency: r.buy.currency.toUpperCase(),
+                          type: r.buy.type,
                           image: r.cover,
                           href: `/music/${r.slug}`,
                         }}

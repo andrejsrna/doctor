@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import { FaShoppingCart } from 'react-icons/fa'
 import { shopItem, trackShop } from '@/app/utils/shopAnalytics'
-import { openCart, readCart } from '@/lib/shop/cart'
+import { MULTI_BUY, openCart, readCart } from '@/lib/shop/cart'
 import { addOffers } from './AddToCartButton'
 
 export type BuyOffer = { productSlug: string; title: string; price: string; compareAt?: string | null; amount?: number; amountCents?: number; currency?: string; type?: string; image?: string | null; href?: string | null; preview?: string | null; bundle?: Omit<BuyOffer, 'bundle' | 'preview'> | null }
@@ -116,7 +116,9 @@ export default function BuyButton({ offer, className, label }: { offer: BuyOffer
             >
               Add to cart and keep browsing
             </button>
-            <span className="block pt-1 text-xs text-gray-400">Pay once for all your tracks.</span>
+            <span className="block pt-1 text-xs text-gray-400">
+              Pay once for everything{offer.type === 'TRACK' ? ` · ${MULTI_BUY.minTracks}+ tracks get ${MULTI_BUY.percent} % off every track` : ''}.
+            </span>
           </p>
         </div>
       </dialog>

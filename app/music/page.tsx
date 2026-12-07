@@ -27,7 +27,7 @@ function quickBuy(r: { slug: string; categories: string[]; releaseType: string |
   if (r.releaseType === 'FREE_DOWNLOAD' || !stripeConfigured()) return null
   const tracks = r.products.filter((p) => p.type === 'TRACK')
   const main = r.products.find((p) => p.type !== 'TRACK') ?? (tracks.length === 1 && !r.categories.some((c) => MULTI.has(c)) ? tracks[0] : null)
-  return main && main.priceCents > 0 ? { slug: main.slug, title: main.title, cents: main.priceCents, currency: main.currency } : null
+  return main && main.priceCents > 0 ? { slug: main.slug, title: main.title, cents: main.priceCents, currency: main.currency, type: main.type } : null
 }
 
 async function load() {

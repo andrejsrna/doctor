@@ -9,6 +9,8 @@ export type CartItem = {
   currency: string
   image?: string | null
   href?: string | null
+  /** Product type (TRACK, RELEASE, SAMPLE_PACK); older stored carts lack it, see `isTrack`. */
+  type?: string
   /** A track of an EP/album: the whole release, so the cart can offer the upgrade. */
   bundle?: Omit<CartItem, 'bundle'> | null
 }
@@ -34,7 +36,28 @@ export function withItem(items: CartItem[], item: CartItem) {
   return [...items.filter((i) => i.bundle?.slug !== item.slug), item].slice(-CART_MAX)
 }
 
-export const cartTotal = (items: CartItem[]) => items.reduce((sum, i) => sum + i.amountCents, 0)
+/* ---------- multi-buy discount: shared by the cart UI and the checkout route (server prices win) ---------- */
+
+/** 3 or more single WAV tracks in one order: every track 20 % off. Bundles and sample packs keep their price. */
+export const MULTI_BUY = { minTracks: 3, percent: 20 }
+
+// Track product slugs are `wav-<release>-<track>`; used only for carts stored before `type` existed.
+export const isTrack = (i: { type?: string | null; slug: string }) => (i.type ? i.type === 'TRACK' : i.slug.startsWith('wav-'))
+
+export const multiBuyActive = (items: { type?: string | null; slug: string }[]) => items.filter(isTrack).length >= MULTI_BUY.minTracks
+
+export const discounted = (cents: number) => Math.round((cents * (100 - MULTI_BUY.percent)) / 100)
+
+/** Price each item is charged at, in cart order. */
+export function chargedCents<T extends { type?: string | null; slug: string; amountCents: number }>(items: T[]) {
+  const on = multiBuyActive(items)
+  return items.map((i) => (on && isTrack(i) ? discounted(i.amountCents) : i.amountCents))
+}
+
+/** List-price sum (before the multi-buy discount). */
+export const cartSubtotal = (items: CartItem[]) => items.reduce((sum, i) => sum + i.amountCents, 0)
+/** What the buyer pays. */
+export const cartTotal = (items: CartItem[]) => chargedCents(items).reduce((sum, c) => sum + c, 0)
 
 // Same format as the server-side `money()` in emails.ts (which can't be bundled for the browser).
 export const formatMoney = (cents: number, currency = 'eur') =>
