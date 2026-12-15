@@ -9,6 +9,12 @@ export const navigationItems = [
     description: "Overview & Analytics"
   },
   {
+    name: "Social review",
+    href: "/admin/social",
+    icon: FaInstagram,
+    description: "Review drafts · no sending"
+  },
+  {
     name: "Instagram",
     href: "/admin/instagram",
     icon: FaInstagram,

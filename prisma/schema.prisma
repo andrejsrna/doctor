@@ -10,6 +10,20 @@ datasource db {
   provider = "postgresql"
 }
 
+model SocialReview {
+  id String @id
+  kind String
+  author String
+  excerpt String
+  source String
+  context String
+  received String
+  draft String
+  status String @default("pending")
+  revision Int @default(0)
+  createdAt DateTime @default(now())
+}
+
 model Account {
   id                    String    @id @default(cuid())
   accountId             String

@@ -1,0 +1,107 @@
+.root {
+  padding: 1rem;
+  color: #f4f4fa;
+  overflow-wrap: anywhere;
+}
+.root h1 {
+  font: 900 clamp(2.5rem, 6vw, 5rem)/1.2 var(--hero-display, sans-serif);
+  text-transform: uppercase;
+}
+.root small,
+.notice {
+  font: 12px var(--hero-mono, monospace);
+  color: #cab1ff;
+  text-transform: uppercase;
+}
+.root strong,
+.root a {
+  color: #65ff49;
+}
+.root a,
+.root details {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: 0.88rem;
+}
+.root details {
+  color: #bfc3d1;
+}
+.bar,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.bar {
+  margin-top: 2rem;
+}
+.root button,
+.root select {
+  background: #12131c;
+  color: white;
+  border: 1px solid #444459;
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+  text-transform: capitalize;
+  font-size: 0.9rem;
+}
+.root button:hover,
+.root [aria-pressed='true'] {
+  border-color: #b888ff;
+  background: #34204c;
+}
+.root .approve:not(:disabled) {
+  background: #39ff14;
+  color: #030305;
+  font-weight: bold;
+}
+.root button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.notice {
+  min-height: 2.6rem;
+  padding: 0.7rem 0;
+  position: sticky;
+  top: 0;
+  background: #0b0b0f;
+  z-index: 1;
+}
+.root article {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 1.6rem;
+  background: #0b0b0f;
+  padding: 1.25rem;
+  border-top: 1px solid #383848;
+  margin-bottom: 0.6rem;
+}
+.root section {
+  min-width: 0;
+}
+.root h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0.35rem 0;
+}
+.root textarea {
+  width: 100%;
+  background: #151620;
+  border-left: 3px solid #9b5eff;
+  padding: 0.8rem;
+  min-height: 6rem;
+  margin-bottom: 0.4rem;
+}
+.root summary {
+  cursor: pointer;
+}
+@media (max-width: 720px) {
+  .root article {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .root button {
+    padding: 0.6rem;
+  }
+}
