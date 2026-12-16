@@ -58,3 +58,16 @@ Priority:
 | E | /what-is-drum-and-bass: odkaz „DnB BPM chart“ na /dnb-bpm hore v BPM sekcii, BPM nechať hlavne na /dnb-bpm (len ak A–D hotové) | web |
 
 Ignorovať: `tidal vs kindle/xbox/ps plus/prime video` (~12 k zobr., mimo zámeru).
+
+## Nové kľúčové slová (rešerš 16. 12. 2026)
+Zdroj: search.andrejsrna.sk (dataset `music`, GB, snapshot 2/2026, difficulty nevyplnená) + GSC Dopyty 15. 9. – 14. 12. Témy, na ktoré ešte nemáme stránku:
+
+| # | Téma / nová URL | GB objem (search.andrejsrna.sk) | GSC | Poznámka |
+|---|---|---|---|---|
+| 1 | **Best drum and bass songs of all time** `/best-drum-and-bass-songs` | drum and bass songs 500, best drum and bass songs 200, drum and bass classics 70, best dnb songs 60, 90s drum and bass 60, top 100 dnb tracks of all time 50, classic drum and bass 40, best drum and bass songs of all time 30 (≈1 000) | first drum and bass song 79 zobr. / poz. 8 | Najväčšia diera. Zoznam po érach a subžánroch (jungle → liquid → neurofunk), YouTube/Spotify embed, na konci „new DnB songs“ → /music. |
+| 2 | **Drum and bass radio stations** `/drum-and-bass-radio` | dnb radio 90, liquid drum and bass radio 80, drum and bass radio 70, radio station uk 70, radio station 60, radio 1 drum and bass 60, dnb radio stations uk 60, radio uk frequency 40, liquid dnb radio 30 (+30 CZ) (≈500) | neurofunk radio 2 / 32 | Nízka konkurencia, evergreen. Prepojiť s /neurofunk-spotify a mixmi. |
+| 3 | **Jungle vs DnB** `/jungle-dnb` | jungle dnb 40, jungle drum and bass 40 | jungle vs liquid dnb 41/5, liquid dnb vs jungle 38/7, dnb vs jungle 9, is jungle a subgenre 9 (≈105 zobr., poz. 5–10) | Dokončí sériu subžánrov (/liquid-dnb, /jump-up-dnb). Odkaz z /types-of-dnb a /drum-and-bass-history. |
+| 4 | **DnB rave outfits & clothing** `/drum-and-bass-outfits` | drum and bass outfit 50, t shirt 50, outfit girl 40, clothing 40, rave outfits 30, dnb merch 30 (≈240) | – | Komerčné: vedie na /merch. |
+| 5 | **Drum and bass festivals 2027** (voliteľné) | drum and bass events 700, festivals 250 + 250 (2025), events london 350, dnb festivals uk 250, dnb raves 200 … (≈3 000+) | – | Najväčší objem, ale SERP majú ticketing a eventové weby; treba každoročne aktualizovať. Len ak budeme mať kapacitu. |
+
+Bez novej stránky, len sledovať: `new drum and bass releases/songs` (~700 zobr., poz. 8–17 → /music už má title), `drum and bass albums` (~180 zobr. → /albums už má title), `neurofunk vinyl records` 75 / 24 (nemáme vinyl). Vynechané: `drum and bass father` (meme), `dnb logo`, DNB banka.
