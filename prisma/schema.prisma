@@ -746,3 +746,37 @@ model MerchOrderItem {
 
   @@index([orderId])
 }
+
+/// Artist agreement signed online at /agreement/<token> (master buyout etc.).
+model ArtistAgreement {
+  id             String    @id @default(cuid())
+  /// Unguessable capability token used in the public signing URL.
+  token          String    @unique
+  kind           String    @default("MASTER_BUYOUT")
+  /// SENT -> SIGNED -> PAID (or CANCELLED)
+  status         String    @default("SENT")
+  artistName     String
+  trackTitle     String
+  feeCents       Int
+  currency       String    @default("gbp")
+  /// Label signature image (data URL), set when the agreement is created.
+  labelSignature String?   @db.Text
+  labelSignedAt  DateTime  @default(now())
+  /// Schedule A answers filled in by the artist.
+  details        Json?
+  /// Files uploaded by the artist: [{ name, size, type, key }]
+  files          Json?
+  signature      String?   @db.Text
+  signerName     String?
+  signedAt       DateTime?
+  signedIp       String?
+  signedUserAgent String?
+  /// sha256 of the agreement text + details at signing time.
+  contentHash    String?
+  paidAt         DateTime?
+  note           String?   @db.Text
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([status])
+}
