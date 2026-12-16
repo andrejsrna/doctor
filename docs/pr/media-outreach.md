@@ -71,8 +71,14 @@ Andrej Srna – DnB Doctor
 
 | Dátum | Médium | Pitch | Stav |
 |---|---|---|---|
-| 2026-12-07 | Data Transmission (shelley@) | A | odoslané, follow-up ~16. 12. |
-| 2026-12-07 | Drum&Bass Slovensko (ahoj@) | C | odoslané, follow-up ~16. 12. |
+| 2026-12-07 | Data Transmission (shelley@) | A | odoslané, k 16. 12. bez odpovede alebo hlásenia o nedoručení |
+| 2026-12-07 | Drum&Bass Slovensko (ahoj@) | C | odoslané, k 16. 12. bez odpovede alebo hlásenia o nedoručení |
 | 2026-12-16 | Bedroom Producers Blog (tomislav@), Rekkerd (ronnie@), Magnetic Mag (will@), Gearnews (news@) | free sample pack pitch (Yehor X-Mass, uvedené, že download je za e-mail) | odoslané, follow-up ~28. 12. |
 | na Andreja | KVR (contactus@ alebo developer účet, AI e-maily ignorujú), Audio Plugin Guy (Airtable formulár audiopluginguy.com/audio-software-news-submission-form) | free sample pack | čaká |
-| plán 2026-12-16 | Rádio_FM (studio@), DRUM & BASS Slovakia (event@) | C | dávka 2 (cron) |
+| 2026-12-16 | Data Transmission (shelley@datatransmission.co) | follow-up A (EN) | odoslané vo vlákne, overené v Gmail Sent |
+| 2026-12-16 | Drum&Bass Slovensko (ahoj@drumnbass.sk) | follow-up C (SK) | odoslané vo vlákne, overené v Gmail Sent |
+| 2026-12-16 | Rádio_FM (studio@radiofm.sk) | C – návrh rozhovoru do relácie | dávka 2 odoslaná 1:1, overené v Gmail Sent |
+| 2026-12-16 | DRUM & BASS Slovakia (event@drumbass.sk) | C – návrh článku alebo rozhovoru | dávka 2 odoslaná 1:1, overené v Gmail Sent |
+| na Andreja | shindigsDNB Journal, Kmag, Neurofunk Radio | dávka 3 | ručné oslovenie / formuláre, zatiaľ neodoslané |
+
+Čísla pre dávku 2 overené 16. 12. 2026: 59 vydaní v roku 2026 ([FAQ katalógu](https://dnbdoctor.com/music)), 12 dielov a 437 skladieb v tracklistoch ([NEUROBANGERZ](https://dnbdoctor.com/neurofunk-dnb-mixes)).
