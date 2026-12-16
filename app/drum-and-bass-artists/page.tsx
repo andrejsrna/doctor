@@ -64,7 +64,7 @@ const BY_STYLE = [
   { style: 'Dancefloor', href: '/types-of-dnb#dancefloor', artists: 'Sub Focus, Dimension, Wilkinson, Culture Shock', labels: 'RAM Records' },
   { style: 'Neurofunk', href: '/neurofunk-dnb#artists', artists: 'Noisia, Mefjus, Phace, Black Sun Empire, Imanu', labels: 'Eatbrain, Vision, DnB Doctor' },
   { style: 'Jump-Up', href: '/jump-up-dnb', artists: 'DJ Hazard, Macky Gee, Kanine, Bladerunner', labels: 'Playaz, Low Down Deep' },
-  { style: 'Jungle', href: '/types-of-dnb#jungle', artists: 'Shy FX, Congo Natty, DJ Hype, Remarc', labels: 'Reinforced, Suburban Base' },
+  { style: 'Jungle', href: '/jungle-dnb', artists: 'Shy FX, Congo Natty, DJ Hype, Remarc', labels: 'Reinforced, Suburban Base' },
   { style: 'Techstep', href: '/types-of-dnb#techstep', artists: 'Ed Rush & Optical, Bad Company, Dom & Roland', labels: 'Virus, No U-Turn' },
   { style: 'Halftime', href: '/types-of-dnb#halftime', artists: 'Ivy Lab, Alix Perez', labels: '20/20 LDN, 1985 Music' },
 ] as const

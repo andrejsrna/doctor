@@ -113,7 +113,7 @@ const TYPES: DnbType[] = [
     forYouIf: 'You want the original sound, raw energy, and the roots of DnB culture.',
     artists: ['Shy FX', 'Congo Natty', 'DJ Hype', 'Remarc'],
     labels: ['Reinforced', 'Suburban Base', 'Congo Natty'],
-    more: { href: '/drum-and-bass-history#jungle', text: 'History of jungle' },
+    more: { href: '/jungle-dnb', text: 'Jungle vs drum and bass' },
   },
   {
     slug: 'techstep',
