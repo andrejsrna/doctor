@@ -5,9 +5,9 @@ import { countMixes, loadCollections } from '@/app/components/collections/collec
 export const revalidate = 300
 
 const URL = 'https://dnbdoctor.com/sample-packs'
-const TITLE = 'Free Neurofunk Sample Pack: Loops, One-Shots & Serum Presets'
+const TITLE = 'Free Neurofunk Sample Pack: DnB Samples, Sounds, Loops & Serum Presets'
 const DESCRIPTION =
-  'Free neurofunk sample pack: 60 royalty-free 24-bit WAVs at 174 BPM — bass loops, drum loops, tops and bass one-shots. Plus the Yehor DnB sample pack with 11 Serum presets.'
+  'Free neurofunk samples: 60 royalty-free 24-bit WAVs at 174 BPM — bass loops, drum loops, tops and bass one-shots. Plus pro DnB sample packs with Serum presets.'
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | DnB Doctor` },

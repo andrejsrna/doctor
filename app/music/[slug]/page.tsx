@@ -12,10 +12,24 @@ import { offersForRelease } from '@/lib/shop/catalog'
 import { loadPackManifest } from '@/lib/shop/pack'
 import SamplePackView, { packFaq } from './components/pack/SamplePackView'
 import { plainTitle, primaryArtist, splitTitle, typeLabel } from '@/app/components/hero/releaseMeta'
+import { cache } from 'react'
+import ReleaseAbout from './components/ReleaseAbout'
+import { releaseSeo } from './releaseSeo'
 
 export const revalidate = 300
 
 const ReleaseOutro = dynamic(() => import('./components/ReleaseOutro'))
+
+// Shared by generateMetadata and the page: one DB round-trip per request.
+const getRelease = cache((slug: string) => prisma.release.findUnique({ where: { slug } }))
+const getOffers = cache((id: string) => offersForRelease(id))
+
+const STREAMS = [
+  ['spotify', 'Spotify'],
+  ['beatport', 'Beatport'],
+  ['bandcamp', 'Bandcamp'],
+  ['appleMusic', 'Apple Music'],
+] as const
 
 export async function generateStaticParams() {
   // Build-time safety: in some CI/Docker builds the DB is not reachable.
@@ -36,8 +50,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const release = await prisma.release.findUnique({ where: { slug } })
-  
+  const release = await getRelease(slug)
+
   if (!release) {
     return {
       title: 'Release Not Found',
@@ -46,37 +60,45 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   const imageUrl = getReleaseImageUrl({ coverImageUrl: release.coverImageUrl, coverImageKey: release.coverImageKey })
-  const cleanDescription = release.content 
-    ? sanitizeHtml(release.content).replace(/<[^>]+>/g, '').slice(0, 200) 
-    : `Listen to ${release.title} on DnB Doctor - Neurofunk & Drum and Bass label`
-  
+  const { main, tracks } = await getOffers(release.id)
+  const { seoTitle, description } = releaseSeo({
+    title: release.title,
+    artistName: release.artistName,
+    categories: release.categories,
+    publishedAt: release.publishedAt,
+    content: release.content,
+    releaseType: release.releaseType,
+    streams: STREAMS.filter(([k]) => release[k]).map(([, n]) => n),
+    sellable: !!main || tracks.length > 0,
+  })
+
   const canonicalUrl = `https://dnbdoctor.com/music/${slug}`
   const artistName = release.artistName || 'DnB Doctor'
 
   return {
-    title: release.title,
-    description: cleanDescription,
+    title: { absolute: `${seoTitle} | DnB Doctor` },
+    description,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
       type: 'music.album',
-      title: release.title,
-      description: cleanDescription,
+      title: seoTitle,
+      description,
       url: canonicalUrl,
       siteName: 'DnB Doctor',
       images: imageUrl ? [{
         url: imageUrl,
         width: 1200,
         height: 1200,
-        alt: release.title,
+        alt: plainTitle(release.title),
       }] : [],
       ...(release.publishedAt && { publishedTime: release.publishedAt.toISOString() }),
     },
     twitter: {
       card: 'summary_large_image',
-      title: release.title,
-      description: cleanDescription,
+      title: seoTitle,
+      description,
       images: imageUrl ? [imageUrl] : [],
       creator: '@dnbdoctor',
     },
@@ -91,7 +113,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ReleasePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const release = await prisma.release.findUnique({ where: { slug } })
+  const release = await getRelease(slug)
   if (!release) return notFound()
 
   const imageUrl = getReleaseImageUrl({ coverImageUrl: release.coverImageUrl, coverImageKey: release.coverImageKey })
@@ -172,9 +194,11 @@ export default async function ReleasePage({ params }: { params: Promise<{ slug: 
 
   // Build the artist object
   // link the real profile of the first credited act (slug guessing produced 404s for collabs)
-  const profile = release.artistName
+  // Imported rows often lack artistName; the credit is then the "Artist - Track" part of the title.
+  const credit = release.artistName || display.artist
+  const profile = credit
     ? await prisma.artist.findFirst({
-        where: { name: { equals: primaryArtist(release.artistName), mode: 'insensitive' } },
+        where: { name: { equals: primaryArtist(credit), mode: 'insensitive' } },
         select: { slug: true, name: true, imageUrl: true },
       })
     : null
@@ -186,7 +210,7 @@ export default async function ReleasePage({ params }: { params: Promise<{ slug: 
   }
 
   // Paid sample packs get their own storefront layout instead of the music release hero.
-  const { main: offer, tracks: trackOffers, extras: extraOffers } = await offersForRelease(release.id)
+  const { main: offer, tracks: trackOffers, extras: extraOffers } = await getOffers(release.id)
   const isPack = !!offer && offer.type === 'SAMPLE_PACK' && release.releaseType !== 'FREE_DOWNLOAD'
   const pack = isPack ? await loadPackManifest(slug) : null
   const packArtist = isPack && release.artistName
@@ -194,6 +218,16 @@ export default async function ReleasePage({ params }: { params: Promise<{ slug: 
     : null
 
   // Sold here: describe our own WAV offer (EUR). A price-0 Beatport offer used to tell Google the release was free.
+  const seo = releaseSeo({
+    title: release.title,
+    artistName: release.artistName,
+    categories: release.categories,
+    publishedAt: release.publishedAt,
+    content: release.content,
+    releaseType: release.releaseType,
+    streams: [],
+    sellable: false,
+  })
   const pageUrl = `https://dnbdoctor.com/music/${slug}`
   const sellable = [offer, ...trackOffers].filter((o): o is NonNullable<typeof o> => !!o)
   const offersLd = sellable.length > 1
@@ -361,6 +395,15 @@ export default async function ReleasePage({ params }: { params: Promise<{ slug: 
           shareTitle={safeTitle}
           relatedBy={release.title}
           soldHere={sellable.length > 0}
+        />
+        <ReleaseAbout
+          releaseId={release.id}
+          artist={display.artist}
+          title={display.title}
+          kind={seo.kind}
+          free={seo.free}
+          publishedAt={release.publishedAt}
+          profile={profile ? { slug: profile.slug, name: profile.name } : null}
         />
       </div>
     </section>

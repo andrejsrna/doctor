@@ -106,7 +106,7 @@ export default function SamplePackGuide() {
       <div className={styles.cols}>
         <section className={styles.topic} aria-labelledby="sp-loops">
           <span className={styles.no}>01</span>
-          <h2 id="sp-loops">Neurofunk loops</h2>
+          <h2 id="sp-loops">Neurofunk loops &amp; drum samples</h2>
           <p>
             <strong>Bass loops</strong> are the heart of neurofunk: modulated, rolling basslines you can chop, resample and layer.{' '}
             <strong>Drum loops</strong> give you finished two-step grooves, and <strong>top loops</strong> add hats, shakers and
@@ -116,7 +116,7 @@ export default function SamplePackGuide() {
         </section>
         <section className={styles.topic} aria-labelledby="sp-shots">
           <span className={styles.no}>02</span>
-          <h2 id="sp-shots">Bass one-shots</h2>
+          <h2 id="sp-shots">Neurofunk bass sounds &amp; one-shots</h2>
           <p>
             One-shots are single bass hits — load them into a sampler, play them in key and build your own riff around them. The free
             pack includes 15, which is a quick way to get the gritty neurofunk bass texture without designing every sound from scratch.

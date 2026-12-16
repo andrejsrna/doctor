@@ -73,4 +73,6 @@ Andrej Srna – DnB Doctor
 |---|---|---|---|
 | 2026-12-07 | Data Transmission (shelley@) | A | odoslané, follow-up ~16. 12. |
 | 2026-12-07 | Drum&Bass Slovensko (ahoj@) | C | odoslané, follow-up ~16. 12. |
+| 2026-12-16 | Bedroom Producers Blog (tomislav@), Rekkerd (ronnie@), Magnetic Mag (will@), Gearnews (news@) | free sample pack pitch (Yehor X-Mass, uvedené, že download je za e-mail) | odoslané, follow-up ~28. 12. |
+| na Andreja | KVR (contactus@ alebo developer účet, AI e-maily ignorujú), Audio Plugin Guy (Airtable formulár audiopluginguy.com/audio-software-news-submission-form) | free sample pack | čaká |
 | plán 2026-12-16 | Rádio_FM (studio@), DRUM & BASS Slovakia (event@) | C | dávka 2 (cron) |
