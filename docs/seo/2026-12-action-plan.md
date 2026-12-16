@@ -34,3 +34,27 @@ Týždenné kliky: 54 (prvý týždeň septembra) → 103 (28. 11. – 4. 12.). 
 - `dnb bpm` 70 k, `dnb meaning` 26 k, `what is neurofunk?` 7 k – zero-click (odpoveď v SERP), sledovať pozíciu.
 - `tidal vs kindle/xbox/prime video/audible` (~9 k zobr., poz. 2–7, 0 kl) – mimo zámeru.
 - `juno download` 145 / poz. 31 – title zmenený 22. 11., export to zatiaľ takmer nezachytáva.
+
+## Aktualizácia 16. 12. 2026 (GSC export 15. 9. – 14. 12., Web, 91 dní)
+
+Celkom 941 klikov / 220 817 zobr. / CTR 0,43 % / poz. 6,8. Kliky/deň: 7,9 (15. 9. – 19. 10.) → 10,6 (23. 10. – 21. 11.) → 14,1 (23. 11. – 5. 12.) → 14,6 (6. – 14. 12., 9 dní = len smer). Rast ide z nových a prerobených guide stránok; CTR stojí, lebo väčšinu zobrazení nesú zero-click dopyty (`dnb bpm` 72,9 k, `dnb meaning` 32,5 k, `what is neurofunk?` 6,8 k pri poz. 2,9).
+
+Zistenia:
+- **Strop na pozícii 6–9.** Takmer všetky hlavné stránky stoja na 6–9 a dopyty `dnb` (4 091 / 10,5), `drum and bass bpm` 742 / 8,4, `dnb genre` 351 / 8,4, `what is liquid drum and bass?` 230 / 8,9 sa nehýbu ani po prepise obsahu. Hypotéza: chýba autorita domény (odkazy), nie text.
+- **/liquid-dnb a /dnb-drum-patterns (nasadené 22. 11.) nemajú v exporte ani jedno zobrazenie**, hoci sú 200, index/follow, v sitemape a v pätičke. /jump-up-dnb (7. 12.) má už 1 727 zobr. → pravdepodobne neindexované. Liquid dopyty (`what is liquid drum and bass?`, `liquid dnb meaning`, `what is liquid dnb` ~560 zobr.) zatiaľ zbiera iná stránka.
+- **Jadro labelu je takmer neviditeľné:** 122 release stránok /music/* = 26 kl / 1 180 zobr.; 36 artist stránok = 26 kl / 1 788 zobr. (guide stránky 745 kl / 210 k zobr.). Release title je len „Artist - Track | DnB Doctor“.
+- Nové stránky: /drum-and-bass-artists 9 kl / 1 745 / poz. 6,0 (za 9 dní), /jump-up-dnb 2 / 1 727 / 8,7.
+- Úryvky o produktoch 20 kl / 342 zobr. (sample packs); `neurofunk merch` 10 kl / poz. 5,7; `neurofunk samples/sounds/loops` stále poz. 11–17.
+- Kanibalizácia BPM: `dnb bpm` delia /what-is-drum-and-bass (101 k zobr.) a /dnb-bpm (44 k), obe poz. ~7 (zero-click, nízka priorita).
+
+Priority:
+
+| # | Akcia | Kto |
+|---|---|---|
+| A | GSC → Kontrola URL /liquid-dnb a /dnb-drum-patterns, „Požiadať o indexovanie“; ak „Prehľadané – neindexované“, pridať kontextové odkazy z /types-of-dnb (liquid sekcia), /what-is-drum-and-bass a /how-to-produce-neurofunk vyššie v texte | Andrej (GSC) + web |
+| B | **Odkazy (autorita):** free neurofunk sample pack do zoznamov free packov (Bedroom Producers Blog, Producer Spot, Rekkerd, KVR), artisti z rosteru odkazujú vo svojich bio/linktree na svoju stránku /artists/…, odkaz na web v Beatport/Bandcamp/Spotify/SoundCloud profile labelu, guest článok/rozhovor na DnB weboch, Reddit r/DnB a r/neurofunk len s guide obsahom (drum patterns prehrávač) | Andrej + outreach |
+| C | Release šablóna /music/*: title „Artist – Track (Neurofunk DnB Release, rok) | DnB Doctor“, popis s žánrom/BPM/labelom, krátky server-rendered text (artist, štýl, súvisiace releasy, odkaz na artist stránku a /neurofunk-dnb) | web |
+| D | /sample-packs: H2/title doplniť „Neurofunk samples, sounds & loops“ (poz. 11–17) | web |
+| E | /what-is-drum-and-bass: odkaz „DnB BPM chart“ na /dnb-bpm hore v BPM sekcii, BPM nechať hlavne na /dnb-bpm (len ak A–D hotové) | web |
+
+Ignorovať: `tidal vs kindle/xbox/ps plus/prime video` (~12 k zobr., mimo zámeru).
