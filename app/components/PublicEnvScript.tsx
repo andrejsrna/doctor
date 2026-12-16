@@ -15,7 +15,6 @@ export default function PublicEnvScript() {
   return (
     <script
       id="dd-public-env"
-      // eslint-disable-next-line react/no-danger
       dangerouslySetInnerHTML={{
         __html: `window.__ddPublicEnv = ${json};`,
       }}

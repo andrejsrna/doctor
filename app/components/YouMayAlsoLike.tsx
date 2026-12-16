@@ -21,7 +21,6 @@ interface YouMayAlsoLikeProps {
 }
 
 export default function YouMayAlsoLike({ currentSlug }: YouMayAlsoLikeProps) {
-  const [items, setItems] = useState<Recommended[]>([])
   const [visible, setVisible] = useState<Recommended[]>([])
   const [page, setPage] = useState(1)
   const [hasMore, setHasMore] = useState(false)
@@ -47,7 +46,6 @@ export default function YouMayAlsoLike({ currentSlug }: YouMayAlsoLikeProps) {
     loadPage(1)
       .then((data) => {
         if (!active) return
-        setItems(data.items || [])
         setVisible(data.items || [])
         setHasMore(!!data.hasMore)
         setPage(1)
@@ -67,7 +65,6 @@ export default function YouMayAlsoLike({ currentSlug }: YouMayAlsoLikeProps) {
     try {
       const next = page + 1
       const data = await loadPage(next)
-      setItems((prev) => [...prev, ...(data.items || [])])
       setVisible((prev) => [...prev, ...(data.items || [])])
       setHasMore(!!data.hasMore)
       setPage(next)

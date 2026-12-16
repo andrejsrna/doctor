@@ -87,6 +87,7 @@ export default function DemoPage() {
 
   useEffect(() => {
     fetchSentDemos();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load once on mount
   }, []);
 
   const copyLink = async (link: string) => {

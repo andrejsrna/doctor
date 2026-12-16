@@ -58,7 +58,11 @@ export default function MagicLinkForm() {
 
 export function SignOutButton() {
   return (
-    <button type="button" className="text-sm text-gray-400 underline hover:text-white" onClick={async () => { await authClient.signOut(); window.location.assign('/account') }}>
+    <button type="button" className="text-sm text-gray-400 underline hover:text-white" onClick={async () => {
+      await authClient.signOut()
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload drops the cached session
+      window.location.assign('/account')
+    }}>
       Sign out
     </button>
   )
