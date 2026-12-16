@@ -5,6 +5,9 @@ import { displayFont, monoFont } from '@/app/components/brandFonts'
 import { GuideFaq, GuideReleases, GuideSection as Section, PUBLISHER, faqJsonLd } from '@/app/components/guide/Guide'
 import styles from '@/app/components/guide/guide.module.css'
 import { producerLinks } from '@/lib/affiliates'
+import { prisma } from '@/lib/prisma'
+import VideoCard from '@/app/guidelines/VideoCard'
+import own from '@/app/guidelines/guidelines.module.css'
 
 export const revalidate = 3600
 
@@ -48,6 +51,101 @@ const ARRANGEMENT = [
   ['Outro', 'Filters down, returns to minimalism'],
 ] as const
 
+/** Free YouTube tutorials, verified via YouTube oEmbed (title + channel). */
+const VIDEOS = [
+  {
+    id: 'wInCnaGA4kc',
+    title: 'How To Write Neurofunk Drum & Bass | Full 1HR Tutorial',
+    heading: 'A full track from scratch',
+    text: 'One-hour walkthrough of writing a neurofunk track from the first beat to a finished arrangement.',
+    channel: 'Next Level Production',
+    channelUrl: 'https://www.youtube.com/@NextLevelProductionNZ',
+  },
+  {
+    id: 'VaqMag-CG04',
+    title: 'Noisia - Tutorial: Bass Harmonics | VISION Patreon',
+    heading: 'Bass harmonics with Noisia',
+    text: 'Noisia explain how they shape the harmonics of a bass — the core of step 02.',
+    channel: 'VISION',
+    channelUrl: 'https://www.youtube.com/@visionrecordings',
+  },
+  {
+    id: 'VR0UBQwsxKI',
+    title: 'How to make Neurofunk Drums That CUT Through Any Mix!',
+    heading: 'Drums that cut through',
+    text: 'Layering and processing neurofunk drums so they punch through a heavy bass — the groove from step 01.',
+    channel: 'DNB Academy',
+    channelUrl: 'https://www.youtube.com/@DNBAcademy',
+  },
+  {
+    id: 'cvVx2NWSTK4',
+    title: 'How to Mix Down Neurofunk DNB - Kentro Tutorial',
+    heading: 'Neurofunk mixdown',
+    text: 'Kentro mixes down a neurofunk track: balance, low end and bus processing — step 05 in practice.',
+    channel: 'Jumblism',
+    channelUrl: 'https://www.youtube.com/@NoughtE',
+  },
+] as const
+
+type Pack = { slug: string; title: string; cover: string | null; free: boolean; price: number | null }
+
+/** DnB Doctor sample packs from the catalogue, newest first, with the shop price of the pack itself. */
+async function loadPacks(): Promise<{ packs: Pack[]; bundle: number | null }> {
+  if (!process.env.DATABASE_URL) return { packs: [], bundle: null }
+  try {
+    const rows = await prisma.release.findMany({
+      where: { categories: { has: 'Sample Packs' }, publishedAt: { lte: new Date() } },
+      orderBy: { publishedAt: 'desc' },
+      select: { slug: true, title: true, coverImageUrl: true, releaseType: true, products: { where: { active: true }, select: { slug: true, priceCents: true } } },
+    })
+    let bundle: number | null = null
+    const packs = rows.map((r) => {
+      const self = r.products.find((p) => p.slug === r.slug)
+      const b = r.products.find((p) => p.slug.includes('bundle'))
+      if (b) bundle = b.priceCents
+      return { slug: r.slug, title: r.title, cover: r.coverImageUrl, free: r.releaseType === 'FREE_DOWNLOAD', price: self ? self.priceCents : null }
+    })
+    return { packs, bundle }
+  } catch {
+    return { packs: [], bundle: null }
+  }
+}
+
+const euro = (cents: number) => `€${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`
+
+async function SamplePacks() {
+  const { packs, bundle } = await loadPacks()
+  if (packs.length === 0) return null
+  return (
+    <Section id="sample-packs" n="09" label="Samples">
+      <h2 className={styles.h2}>
+        Our <em>sample packs</em>
+      </h2>
+      <p>
+        Neurofunk bass loops, drum loops, one-shots and Serum presets made by DnB Doctor artists — 24-bit WAV at 174 BPM. Start with the
+        free pack, then go deeper.
+      </p>
+      <ul className={styles.recentList}>
+        {packs.map((p) => (
+          <li key={p.slug} className={styles.release}>
+            <Link href={`/music/${p.slug}`} className={styles.cover} tabIndex={-1} aria-hidden="true">
+              {p.cover && <Image src={p.cover} alt="" fill sizes="(max-width: 960px) 45vw, 22vw" />}
+            </Link>
+            <span className={styles.rArtist}>{p.free ? 'Free download' : p.price ? `WAV pack · ${euro(p.price)}` : 'Sample pack'}</span>
+            <Link href={`/music/${p.slug}`} className={styles.rTitle}>
+              {p.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {bundle && <p className={styles.note}>Want both paid Yehor packs? Vol. 1 + Vol. 3 come as a bundle for {euro(bundle)}.</p>}
+      <Link href="/sample-packs" className={styles.btn}>
+        All sample packs <span aria-hidden="true">→</span>
+      </Link>
+    </Section>
+  )
+}
+
 const FAQ = [
   {
     question: 'What BPM is neurofunk?',
@@ -84,7 +182,7 @@ export default function HowToProduceNeurofunkPage() {
       description: DESCRIPTION,
       image: ['https://dnbdoctor.com/music-bg.jpeg'],
       mainEntityOfPage: URL,
-      dateModified: '2026-10-20',
+      dateModified: '2026-12-16',
       author: { '@type': 'Organization', name: 'DnB Doctor', url: 'https://dnbdoctor.com' },
       publisher: PUBLISHER,
     },
@@ -429,9 +527,30 @@ export default function HowToProduceNeurofunkPage() {
         </div>
       </Section>
 
+      <Section id="videos" n="08" label="Watch">
+        <h2 className={styles.h2}>
+          Video <em data-tone="purple">tutorials</em>
+        </h2>
+        <p>Prefer to watch? These free YouTube tutorials walk through the same steps — full track, bass, drums and mixdown.</p>
+        <ul className={own.videos}>
+          {VIDEOS.map((v) => (
+            <li key={v.id}>
+              <VideoCard id={v.id} title={v.title} />
+              <h3>{v.heading}</h3>
+              <p>{v.text}</p>
+              <a href={v.channelUrl} target="_blank" rel="noopener noreferrer" className={own.channel}>
+                @ {v.channel} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       <GuideReleases heading="Reference" accent="tracks" text="Latest neurofunk from the DnB Doctor lab — study the drums and the bass." />
 
-      <Section id="tools" n="08" label="Tools">
+      <SamplePacks />
+
+      <Section id="tools" n="10" label="Tools">
         <h2 className={styles.h2}>
           Tools to <em data-tone="purple">level up</em>
         </h2>
@@ -450,7 +569,7 @@ export default function HowToProduceNeurofunkPage() {
         <p className={styles.note}>Some links are affiliate links. We may earn a commission at no extra cost to you.</p>
       </Section>
 
-      <Section id="faq" n="09" label="FAQ">
+      <Section id="faq" n="11" label="FAQ">
         <h2 className={styles.h2}>FAQ</h2>
         <GuideFaq items={FAQ} />
       </Section>

@@ -252,7 +252,7 @@ export default function NeurofunkSpotifyPage() {
         <h2 className={styles.h2}>
           Artists you&apos;ll <em>hear</em>
         </h2>
-        <ul className={styles.list}>
+        <ul className={styles.list} style={{ marginBottom: '1.6rem' }}>
           <li>
             <strong>Foundations:</strong> Noisia, Phace, Black Sun Empire
           </li>

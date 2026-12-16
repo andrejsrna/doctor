@@ -149,6 +149,7 @@ a:hover > .tileH {
   list-style: none;
 }
 
+.videos h3,
 .videos h4 {
   margin: 0.8rem 0 0.3rem;
   font-family: var(--disp);
